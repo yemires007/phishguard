@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard | Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/dash.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-shield-hooded"></i>
+      <span>PhishGuard</span>
+    </div>
+    <div class="nav-links">
+      <a href="{{ url_for('dashboard') }}" class="active"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="{{ url_for('index') }}"><i class="fas fa-search"></i> New Scan</a>
+      <a href="{{ url_for('logout') }}" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Stats Cards -->
+   <!-- Stats Cards -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-value">{{ total_scans }}</span>
+      <i class="fas fa-chart-line"></i>
+    </div>
+    <div class="stat-label">Total Scans</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-value">{{ safe_count }}</span>
+      <i class="fas fa-check-circle" style="color: #10b981;"></i>
+    </div>
+    <div class="stat-label">Safe</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-value">{{ suspicious_count }}</span>
+      <i class="fas fa-exclamation-triangle" style="color: #f59e0b;"></i>
+    </div>
+    <div class="stat-label">Suspicious</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-header">
+      <span class="stat-value">{{ phishing_count }}</span>
+      <i class="fas fa-skull-crossbones" style="color: #ef4444;"></i>
+    </div>
+    <div class="stat-label">Phishing</div>
+  </div>
+</div>
+
+<script>
+const logoutBtn = document.getElementById('logoutBtn');
+
+logoutBtn.addEventListener('click', (e) => {
+  e.preventDefault();
+  localStorage.removeItem('token');
+  localStorage.removeItem('user_email');
+  window.location.href = '/login';
+});
+</script>
+</html>

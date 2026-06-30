@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard | Logout</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="static/css/logout_style.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/logout_style.css') }}">
+</head>
+<body>
+  <div class="logout-container">
+    <div class="logout-card">
+      <div class="logout-icon">
+        <i class="fas fa-sign-out-alt"></i>
+      </div>
+      <h2>Logging Out</h2>
+      <p>You are about to be signed out of your account. Your session will end shortly.</p>
+      
+      <div class="timer-section">
+        <div class="timer" id="countdown">5</div>
+        <div class="timer-label">seconds remaining</div>
+      </div>
+      
+      <div id="statusMessage" class="status-message"></div>
+      
+      <div class="button-group">
+        <button id="logoutNowBtn" class="btn btn-danger">
+          <i class="fas fa-sign-out-alt"></i> Logout Now
+        </button>
+        <button id="stayLoggedInBtn" class="btn btn-secondary">
+          <i class="fas fa-times-circle"></i> Stay Logged In
+        </button>
+      </div>
+      
+      <div class="metadata">
+        <i class="fas fa-shield-alt"></i> Your data is protected with encryption
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let countdown = 5;
+    let countdownInterval;
+    let isLoggingOut = false;
+
+    const countdownElement = document.getElementById('countdown');
+    const logoutNowBtn = document.getElementById('logoutNowBtn');
+    const stayLoggedInBtn = document.getElementById('stayLoggedInBtn');
+    const statusMessage = document.getElementById('statusMessage');
+
+    function showMessage(message, type='info') {
+      statusMessage.textContent = message;
+      statusMessage.className = `status-message ${type}`;
+    }
+
+    function clearCountdown() {
+      clearInterval(countdownInterval);
+    }
+
+    function performLogout() {
+      if (isLoggingOut) return;
+      isLoggingOut = true;
+      clearCountdown();
+
+      // Clear local storage
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      localStorage.removeItem('user_email');
+
+      showMessage('Logged out successfully! Redirecting...', 'success');
+
+      setTimeout(() => {
+        window.location.href = '/login';
+      }, 1500);
+    }
+
+    function stayLoggedIn() {
+      clearCountdown();
+      showMessage('Logout cancelled. Redirecting to dashboard...', 'success');
+      setTimeout(() => {
+        window.location.href = '/dashboard';
+      }, 1000);
+    }
+
+    logoutNowBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      performLogout();
+    });
+
+    stayLoggedInBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      stayLoggedIn();
+    });
+
+    // Countdown
+    countdownInterval = setInterval(() => {
+      countdown--;
+      countdownElement.textContent = countdown;
+      if (countdown <= 0) {
+        performLogout();
+      }
+    }, 1000);
+
+    // Prevent accidental navigation
+    window.addEventListener('beforeunload', (e) => {
+      if (!isLoggingOut && countdown > 0) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+  </script>
+</body>
+</html>

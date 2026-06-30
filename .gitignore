@@ -1,0 +1,24 @@
+# Environment / secrets
+.env
+
+# Virtual environment
+phish_app/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local database
+*.db
+phishguard.db
+
+# Uploaded files
+static/uploads/*
+!static/uploads/.gitkeep
+
+# OS / editor
+.DS_Store
+.ipynb_checkpoints/

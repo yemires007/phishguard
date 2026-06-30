@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard | Analysis Result</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/result_style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo"><i class="fas fa-shield-hooded"></i> <span>PhishGuard</span></div>
+    <div class="nav-links">
+      <a href="{{ url_for('index_visit') }}"><i class="fas fa-search"></i> New Scan</a>
+    </div>
+  </nav>
+
+  <div class="container">
+    <div class="result-card">
+      <div class="verdict-header {{ result.verdict }}">
+        <div class="verdict-icon">
+          {% if result.verdict == 'safe' %}✅{% elif result.verdict == 'suspicious' %}⚠️{% else %}🔴{% endif %}
+        </div>
+        <div class="verdict-title">
+          {% if result.verdict == 'safe' %}Safe{% elif result.verdict == 'suspicious' %}Suspicious{% else %}Phishing Detected{% endif %}
+        </div>
+        <div class="risk-score">Risk Score: {{ result.risk_score or 'N/A' }}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label"><i class="fas fa-info-circle"></i> Summary</div>
+        <div class="detail-value">{{ result.message or 'Analysis complete.' }}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label"><i class="fas fa-link"></i> Scanned Item</div>
+        <div class="detail-value">{{ result.scanned_item or 'N/A' }}</div>
+      </div>
+
+      <div class="detail-section">
+        <div class="detail-label"><i class="fas fa-calendar"></i> Scan Time</div>
+        <div class="detail-value">{{ result.timestamp | default('N/A') }}</div>
+      </div>
+
+      {% if result.warnings %}
+      <div class="warning-list">
+        <strong><i class="fas fa-exclamation-triangle"></i> Warnings:</strong>
+        <ul>
+          {% for w in result.warnings %}
+            <li>{{ w }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="action-buttons">
+        <a href="{{ url_for('index_visit') }}" class="btn btn-primary"><i class="fas fa-plus-circle"></i> New Scan</a>
+      </div>
+
+      <div class="metadata">Scan ID: {{ result.id or 'N/A' }} | Powered by PhishGuard AI</div>
+    </div>
+  </div>
+</body>
+</html>
